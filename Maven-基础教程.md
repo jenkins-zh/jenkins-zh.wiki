@@ -32,20 +32,6 @@
   * `mvn archetype:generate -DgroupId=com.linuxsuren.demo -DartifactId=springboot -Dversion=0.0.1-SNAPSHOT -Dpackage=com.linuxsuren.demo`
 * IDE
 
-```
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <configuration>
-                    <source>1.8</source>
-                    <target>1.8</target>
-                </configuration>
-            </plugin>
-        </plugins>
-    </build>
-```
 
 目录结构：
 ```
@@ -104,6 +90,23 @@
 #### Java 编译错误
 
 `Error:java: error: release version 5 not supported`
+
+该问题可以通过在 `pom.xml` 文件中指定 Java 版本来解决：
+
+```
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <source>1.8</source>
+                    <target>1.8</target>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+```
 
 ### 参考资料
 无。
