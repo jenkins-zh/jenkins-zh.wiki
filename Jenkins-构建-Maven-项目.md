@@ -4,4 +4,7 @@
 
 # 启动 Maven 节点
 
-``
+```
+jcli agent create maven
+jcli agent launch maven -m docker --agent-type maven
+```
