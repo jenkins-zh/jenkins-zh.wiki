@@ -29,7 +29,7 @@
 #### 如何创建 Maven 项目
 
 * [命令行](http://maven.apache.org/archetype/maven-archetype-plugin/generate-mojo.html)
-  * `mvn archetype:generate -DgroupId=com.linuxsuren.demo -DartifactId=springboot -Dversion=0.0.1-SNAPSHOT -Dpackage=com.linuxsuren.demo`
+  * `mvn archetype:generate -DgroupId=com.linuxsuren.demo -DartifactId=springboot -Dversion=0.0.1-SNAPSHOT -Dpackage=com.linuxsuren.demo -DinteractiveMode=false`
 * IDE
 
 
