@@ -16,5 +16,37 @@ jcli agent launch maven -m docker --agent-type maven
 ## 创建流水线
 
 ```
+# 创建流水线
+jcli job create --type org.jenkinsci.plugins.workflow.job.WorkflowJob maven
+cat > Jenkinsfile << EOF
+pipeline {
+    agent {
+        label 'maven'
+    }
+    stages {
+        stage ('clone') {
+            steps {
+                git 'https://github.com/devops-ws/learn-pipeline-java'
+            }
+        }
+        stage ('build') {
+            steps {
+                sh '''
+                mvn clean package
+                '''
+            }
+        }
+        stage ('upload') {
+            steps {
+                archiveArtifacts artifacts: 'target/*.jar', followSymlinks: false
+            }
+        }
+    }
+}
+EOF
+# 填入流水线脚本并执行
+jcli job edit maven -f Jenkinsfile -b
+# 查看日志
+jcli job log maven
 ```
 
