@@ -59,6 +59,8 @@
 
 构建并部署到远程仓库：`mvn clean deploy`
 
+跳过测试：`mvn package -DskipTests`
+
 构建目录：
 ```
 └── target
