@@ -15,6 +15,8 @@ jcli agent launch maven -m docker --agent-type maven
 
 ## 创建流水线
 
+安装必要的插件：`jcli plugin install pipeline-restful-api`
+
 ```
 # 创建流水线
 jcli job create --type org.jenkinsci.plugins.workflow.job.WorkflowJob maven
