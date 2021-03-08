@@ -11,6 +11,9 @@
 ```
 jcli agent create maven
 jcli agent launch maven -m docker --agent-type maven
+
+# 或者，在后台启动
+jcli agent launch maven -m docker --agent-type maven -d
 ```
 
 ## 创建流水线
