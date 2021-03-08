@@ -8,3 +8,9 @@
 jcli agent create maven
 jcli agent launch maven -m docker --agent-type maven
 ```
+
+# 创建流水线
+
+```
+```
+
