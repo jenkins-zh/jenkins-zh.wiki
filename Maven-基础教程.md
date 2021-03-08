@@ -8,17 +8,19 @@
 * `artifactId` 具体的项目名称来标示：例如：`pipeline-model-definition`
 * `version`
   * SNAPSHOT 可以重复发布
-  * RELEASE
+  * RELEASE 不可变
 
 当你执行 Maven 命令时，会先从远程仓库中下载所需要的插件、依赖包到本地仓库。在这个过程中，Maven 会读取两个配置文件：
 
 * pom.xml 定义当前项目的版本信息、属性、依赖关系、插件
+  * 可以覆盖全局的配置
 * settings.xml 定义本地环境中远程仓库的链接信息（可以包含多个远程仓库、镜像仓库、远程仓库的认证信息、本地仓库路径）
   * 可以出现在三个位置，分别是：`apache-maven-3.6.2/conf`、`~/.m2/settings.xml` 以及参数指定的目录（`mvn --settings` or `mvn -s`）
 
 理解远程、本地仓库：
 
 * 远程仓库
+  * 阿里云提供的镜像服务 http://maven.aliyun.com/nexus/content/groups/public/
 * 本地仓库，默认的路径为：`~/.m2/repository/`
   * 实际 jar 文件的本地路径为：`~/.m2/repository/org/jenkinsci/plugins/pipeline-model-definition/1.7.2/pipeline-model-definition-1.7.2.hpi`
   * 通常包含的文件有：`_remote.repositories`、`*.jar`、`*.pom`、`*.jar.sha1`、`*.pom.sha1`
@@ -26,7 +28,7 @@
 
 #### 如何创建 Maven 项目
 
-* 命令行
+* [命令行](http://maven.apache.org/archetype/maven-archetype-plugin/generate-mojo.html)
   * `mvn archetype:generate -DgroupId=com.linuxsuren.demo -DartifactId=springboot -Dversion=0.0.1-SNAPSHOT -Dpackage=com.linuxsuren.demo`
 * IDE
 
@@ -45,10 +47,48 @@
     </build>
 ```
 
+目录结构：
+```
+.
+├── pom.xml
+├── springboot.iml
+├── src
+│   ├── main
+│   │   └── java
+│   │       └── com
+│   │           └── linuxsuren
+│   │               └── demo
+│   │                   └── App.java
+│   └── test
+│       └── java
+│           └── com
+│               └── linuxsuren
+│                   └── demo
+│                       └── AppTest.java
+```
+
+构建：`mvn clean package`
+
+构建并部署到本地仓库：`mvn clean install`
+
+构建并部署到远程仓库：`mvn clean deploy`
+
+构建目录：
+```
+└── target
+    ├── classes
+    ├── generated-sources
+    │   └── annotations
+    ├── generated-test-sources
+    │   └── test-annotations
+    └── test-classes
+        └── com
+            └── linuxsuren
+                └── demo
+                    └── AppTest.class
+```
+
 ### 多模块
-
-
-### 缓存问题
 
 
 ### 镜像配置
