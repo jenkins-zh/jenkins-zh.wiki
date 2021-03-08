@@ -8,6 +8,6 @@
 
 ## 启动[定制好的](https://github.com/jenkins-zh/jenkins-formulas) Jenkins
 
-`jcli center start -m docker --c-user root --setup-wizard=false --sys hudson.security.csrf.DefaultCrumbIssuer.EXCLUDE_SESSION_ID=true --image jenkinszh/jenkins-k8s`
+`jcli center start -m docker --c-user root --setup-wizard=false --sys hudson.security.csrf.DefaultCrumbIssuer.EXCLUDE_SESSION_ID=true --image jenkinszh/jenkins-k8s --version 2.249.1`
 
-`jcli center start -m docker --c-user root --setup-wizard=false --sys hudson.security.csrf.DefaultCrumbIssuer.EXCLUDE_SESSION_ID=true --image jenkinszh/jenkins-pipeline`
+`jcli center start -m docker --c-user root --setup-wizard=false --sys hudson.security.csrf.DefaultCrumbIssuer.EXCLUDE_SESSION_ID=true --image jenkinszh/jenkins-pipeline --version 2.249.1`
