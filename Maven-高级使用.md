@@ -6,6 +6,21 @@
 
 ## pom.xml 配置
 
+可以在 pom.xml 文件中指定 jar 包要发布的 Nexus 地址：
+
+```
+<distributionManagement>
+    <snapshotRepository>
+        <id>private</id>
+        <url>http://139.198.9.65:32116/repository/maven-snapshots/</url>
+    </snapshotRepository>
+    <repository>
+        <id>private</id>
+        <url>http://139.198.9.65:32116/repository/maven-releases/</url>
+    </repository>
+</distributionManagement>
+```
+
 ## 命令行指定
 
 [发布命令](https://maven.apache.org/plugins/maven-deploy-plugin/deploy-mojo.html#altDeploymentRepository)：`mvn deploy -DaltDeploymentRepository=private::default::http://103.61.37.132:31799/repository/maven-releases/`
@@ -26,7 +41,7 @@
     <server>
       <id>private</id>
       <username>admin</username>
-      <password>QW@1234bc,./</password>
+      <password>admin</password>
     </server>
   </servers>
 
