@@ -1,89 +1,28 @@
+# 内网构建以及发布
+
+* [部署内网 Nexus](Nexus-的使用介绍.md)
+* 从内网下载依赖
+* 发布配置
+
+## pom.xml 配置
+
+## 命令行指定
+
+[发布命令](https://maven.apache.org/plugins/maven-deploy-plugin/deploy-mojo.html#altDeploymentRepository)：`mvn deploy -DaltDeploymentRepository=private::default::http://103.61.37.132:31799/repository/maven-releases/`
+
+## Profile
+
+`mvn deploy -P private`
+
+以下是一个 Maven 配置文件 settings.xml 的示例：
 ```
 <?xml version="1.0" encoding="UTF-8"?>
-
-
 <settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
           xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd">
-  <!-- localRepository
-   | The path to the local repository maven will use to store artifacts.
-   |
-   | Default: ${user.home}/.m2/repository
-  <localRepository>/path/to/local/repo</localRepository>
-  -->
+  <localRepository>~/.m2/repository</localRepository>
 
-  <!-- interactiveMode
-   | This will determine whether maven prompts you when it needs input. If set to false,
-   | maven will use a sensible default value, perhaps based on some other setting, for
-   | the parameter in question.
-   |
-   | Default: true
-  <interactiveMode>true</interactiveMode>
-  -->
-
-  <!-- offline
-   | Determines whether maven should attempt to connect to the network when executing a build.
-   | This will have an effect on artifact downloads, artifact deployment, and others.
-   |
-   | Default: false
-  <offline>false</offline>
-  -->
-
-  <!-- pluginGroups
-   | This is a list of additional group identifiers that will be searched when resolving plugins by their prefix, i.e.
-   | when invoking a command line like "mvn prefix:goal". Maven will automatically add the group identifiers
-   | "org.apache.maven.plugins" and "org.codehaus.mojo" if these are not already contained in the list.
-   |-->
-  <pluginGroups>
-    <!-- pluginGroup
-     | Specifies a further group identifier to use for plugin lookup.
-    <pluginGroup>com.your.plugins</pluginGroup>
-    -->
-  </pluginGroups>
-
-  <!-- proxies
-   | This is a list of proxies which can be used on this machine to connect to the network.
-   | Unless otherwise specified (by system property or command-line switch), the first proxy
-   | specification in this list marked as active will be used.
-   |-->
-  <proxies>
-    <!-- proxy
-     | Specification for one proxy, to be used in connecting to the network.
-     |
-    <proxy>
-      <id>optional</id>
-      <active>true</active>
-      <protocol>http</protocol>
-      <username>proxyuser</username>
-      <password>proxypass</password>
-      <host>proxy.host.net</host>
-      <port>80</port>
-      <nonProxyHosts>local.net|some.host.com</nonProxyHosts>
-    </proxy>
-    -->
-  </proxies>
-
-  <!-- servers
-   | This is a list of authentication profiles, keyed by the server-id used within the system.
-   | Authentication profiles can be used whenever maven must make a connection to a remote server.
-   |-->
   <servers>
-    <!-- server
-     | Specifies the authentication information to use when connecting to a particular server, identified by
-     | a unique name within the system (referred to by the 'id' attribute below).
-     |
-     | NOTE: You should either specify username/password OR privateKey/passphrase, since these pairings are
-     |       used together.
-     |
-    <server>
-      <id>deploymentRepo</id>
-      <username>repouser</username>
-      <password>repopwd</password>
-    </server>
-    -->
-
-    <!-- Another sample, using keys to authenticate.
-    -->
     <server>
       <id>private</id>
       <username>admin</username>
@@ -91,34 +30,24 @@
     </server>
   </servers>
 
-  <!-- mirrors
-   | This is a list of mirrors to be used in downloading artifacts from remote repositories.
-   |
-   | It works like this: a POM may declare a repository to use in resolving certain artifacts.
-   | However, this repository may have problems with heavy traffic at times, so people have mirrored
-   | it to several places.
-   |
-   | That repository definition will have a unique id, so we can create a mirror reference for that
-   | repository, to be used as an alternate download site. The mirror site will be the preferred
-   | server for that repository.
-   |-->
   <mirrors>
-  <mirror>
-    <id>UK</id>
-    <name>UK Central</name>
-    <url>http://139.198.9.65:32116/repository/maven-public/</url>
-    <mirrorOf>*</mirrorOf>
-</mirror>
+    <mirror>
+      <id>private</id>
+      <name>Inner Central</name>
+      <url>http://139.198.9.65:32116/repository/maven-public/</url>
+      <mirrorOf>*</mirrorOf>
+    </mirror>
   </mirrors>
 
   <profiles>
     <profile>
       <id>nexus</id>
       <properties>
-        <altSnapshotDeploymentRepository>snapshots::default::http://139.198.9.65:32116/repository/maven-snapshots</altSnapshotDeploymentRepository>
-        <altReleaseDeploymentRepository>releases::default::http://139.198.9.65:32116/repository/maven-releases</altReleaseDeploymentRepository>
+        <altDeploymentRepository>private::default::http://103.61.37.132:31799/repository/maven-releases/<altDeploymentRepository/>
+        <altSnapshotDeploymentRepository>snapshots::default::http://103.61.37.132:31799/repository/maven-snapshots</altSnapshotDeploymentRepository>
+        <altReleaseDeploymentRepository>releases::default::http://103.61.37.132:31799/repository/maven-releases</altReleaseDeploymentRepository>
       </properties>
-</profile>
+    </profile>
   </profiles>
 
   <activeProfiles>
@@ -126,3 +55,8 @@
   </activeProfiles>
 </settings>
 ```
+
+## 常见错误
+
+* 401 认证失败
+* 400 release 重复发布
