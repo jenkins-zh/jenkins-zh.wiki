@@ -10,15 +10,13 @@
 
 ```
 jcli agent create maven
-jcli agent launch maven -m docker --agent-type maven
+jcli agent launch maven -m docker --agent-type maven --volume /root/.m2:/root/.m2
 
 # 或者，在后台启动
-jcli agent launch maven -m docker --agent-type maven -d
+jcli agent launch maven -m docker --agent-type maven --volume /root/.m2:/root/.m2 -d
 ```
 
 ## 创建流水线
-
-安装必要的插件：`jcli plugin install pipeline-restful-api`
 
 ```
 # 创建流水线
