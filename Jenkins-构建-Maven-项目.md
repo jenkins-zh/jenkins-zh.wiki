@@ -2,6 +2,10 @@
 
 请参考[这篇](%E5%AE%89%E8%A3%85-Jenkins)。
 
+# Nexus
+
+[安装 Nexus](Nexus-的使用介绍)
+
 # 自由风格构建
 
 # 流水线构建
@@ -53,3 +57,6 @@ jcli job edit maven -f Jenkinsfile -b
 jcli job log maven
 ```
 
+## 发布 jar 到 nexus
+
+我们可以通过命令 `mvn deploy` 来发布 Maven 项目到 Nexus。相关配置方法，[请查看这里](Maven-高级使用)。

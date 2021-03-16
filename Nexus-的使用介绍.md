@@ -1,8 +1,8 @@
 # 基于[容器安装](https://github.com/sonatype/docker-nexus3)
 
-`docker run -d -p 8081:8081 --name nexus sonatype/nexus3`
+`docker run -d -p 8081:8081 sonatype/nexus3`
 
-管理员用户名：`admin`
+管理员用户名：`admin`，默认密码为：`/nexus-data/admin.password`
 
 # 概念
 
