@@ -7,7 +7,7 @@ Jenkins 系列教程
 
 Jenkins 最初在 Sun 公司内部研发，当时的项目名称为 [Hudson](https://github.com/hudson)。在 Sun 公司被 Oracle 收购后，由于注册商标等问题，部分核心开发者决定单独以社区形式维护，并更名为 Jenkins.
 
-经过[社区管理委员会的讨论](https://groups.google.com/g/jenkinsci-dev/c/JnJ8mLpZxvc/m/FmyqFkco8FcJ)决定，Jenkins [于 2011 年] 加入 [Software in the Public Interest (SPI)](https://www.spi-inc.org/meetings/agendas/2011/2011-05-11/).
+经过[社区管理委员会的讨论](https://groups.google.com/g/jenkinsci-dev/c/JnJ8mLpZxvc/m/FmyqFkco8FcJ)决定，Jenkins 于 2011 年加入 [Software in the Public Interest (SPI)](https://www.spi-inc.org/meetings/agendas/2011/2011-05-11/).
 
 Jenkins [于 2019 年](https://www.jenkins.io/blog/2019/03/12/cdf-launch/)离开 [SPI](https://www.spi-inc.org/corporate/resolutions/2019/2019-05-25.jrk.1/) 并作为创始项目之一加入[持续交付基金会](https://cd.foundation/)（CDF），之后[于 2020 年](https://www.jenkins.io/blog/2020/08/04/cdf-graduation/)成为第一个从基金会毕业的项目。
 
